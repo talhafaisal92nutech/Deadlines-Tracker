@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deadlines Tracker</title>
+<meta name="description" content="A simple, honest tracker for deadlines, dues and tasks. Add your work, attach a calendar or sheet file, and see what is due next.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div>
+      <h1>My deadlines</h1>
+      <p class="tagline">Deadlines, dues and tasks — all in one place.</p>
+    </div>
+    <button id="addBtn" class="btn btn-amber" type="button">+ Add a deadline</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Alerts -->
+  <section id="alerts" class="alerts" aria-live="polite"></section>
+
+  <!-- Stats -->
+  <section class="stats card">
+    <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total</span></div>
+    <div class="stat"><span class="stat-num" id="statPending">0</span><span class="stat-label">Pending</span></div>
+    <div class="stat"><span class="stat-num" id="statWeek">0</span><span class="stat-label">Due in 7 days</span></div>
+    <div class="stat"><span class="stat-num" id="statOverdue">0</span><span class="stat-label">Overdue</span></div>
+    <div class="stat"><span class="stat-num" id="statDone">0</span><span class="stat-label">Done</span></div>
+    <div class="progress-wrap">
+      <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+      <span id="progressText" class="progress-text">0% done</span>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section class="controls card">
+    <input id="search" type="search" placeholder="Search deadlines..." aria-label="Search deadlines">
+    <select id="filterCategory" aria-label="Filter by type">
+      <option value="">All types</option>
+    </select>
+    <select id="filterStatus" aria-label="Filter by status">
+      <option value="">All</option>
+      <option value="pending">Pending</option>
+      <option value="done">Done</option>
+      <option value="overdue">Overdue</option>
+    </select>
+    <div class="view-switch" role="tablist" aria-label="View">
+      <button type="button" data-view="list" class="view-btn active">List</button>
+      <button type="button" data-view="calendar" class="view-btn">Calendar</button>
+      <button type="button" data-view="sheet" class="view-btn">Sheet</button>
+    </div>
+  </section>
+
+  <!-- List view -->
+  <section id="listView">
+    <div id="nextUp"></div>
+    <ul id="deadlineList" class="deadline-list"></ul>
+    <p id="emptyMsg" class="empty" hidden>Nothing here yet. Add your first deadline with the button above.</p>
+    <h2 id="doneHeading" class="section-heading" hidden>Done</h2>
+    <ul id="doneList" class="deadline-list done-list"></ul>
+  </section>
+
+  <!-- Calendar view -->
+  <section id="calendarView" hidden>
+    <div class="cal-head">
+      <button id="calPrev" class="btn btn-ghost" type="button">&larr; Prev</button>
+      <h2 id="calTitle"></h2>
+      <button id="calNext" class="btn btn-ghost" type="button">Next &rarr;</button>
+    </div>
+    <div id="calendar" class="calendar"></div>
+    <ul id="calMonthList" class="deadline-list"></ul>
+  </section>
+
+  <!-- Sheet view -->
+  <section id="sheetView" hidden>
+    <div class="sheet-head">
+      <h2>Deadlines sheet</h2>
+      <button id="printBtn" class="btn btn-ghost" type="button">Print / save as PDF</button>
+    </div>
+    <table class="sheet">
+      <thead>
+        <tr><th>Deadline</th><th>Subject</th><th>Type</th><th>Due date</th><th>Days left</th><th>Status</th></tr>
+      </thead>
+      <tbody id="sheetBody"></tbody>
+    </table>
+  </section>
+
+  <!-- Connect your apps -->
+  <section class="card">
+    <h2 class="section-heading">Connect your apps</h2>
+    <p class="hint">Open the app where your work lives, then add the deadline here. This tracker cannot sign in to your accounts by itself, so nothing syncs automatically — the links and quick-add buttons just make it fast.</p>
+    <div id="appTiles" class="app-tiles"></div>
+  </section>
+
+  <!-- Attach your work -->
+  <section class="card">
+    <h2 class="section-heading">Attach your work</h2>
+    <p class="hint">Attach a calendar or sheet file and everything in it shows up here.</p>
+    <div class="import-grid">
+      <div class="import-box">
+        <h3>Calendar file (.ics)</h3>
+        <p>Google Calendar &rarr; Settings &rarr; Import &amp; export &rarr; Export. Then attach the file here.</p>
+        <label class="btn btn-green file-label">Attach .ics file
+          <input id="importIcs" type="file" accept=".ics,text/calendar" hidden>
+        </label>
+      </div>
+      <div class="import-box">
+        <h3>Spreadsheet (.csv)</h3>
+        <p>Google Sheets &rarr; File &rarr; Download &rarr; CSV. Columns like title, date, subject work best.</p>
+        <label class="btn btn-green file-label">Attach .csv file
+          <input id="importCsv" type="file" accept=".csv,text/csv" hidden>
+        </label>
+      </div>
+      <div class="import-box">
+        <h3>Paste a list</h3>
+        <p>One deadline per line, for example:<br><code>DBMS Lab 11 - 13 Dec 2026</code></p>
+        <textarea id="pasteList" rows="4" placeholder="Assignment 3 - 21 Dec 2026&#10;Fees due - 5 Jan 2027"></textarea>
+        <button id="pasteBtn" class="btn btn-green" type="button">Add from list</button>
+      </div>
+    </div>
+    <p id="importMsg" class="import-msg" aria-live="polite"></p>
+  </section>
+
+  <footer class="footer">
+    <p>Built by Muhammad Talha. Your deadlines stay in your own browser — nothing is uploaded anywhere.</p>
+  </footer>
+</main>
+
+<!-- Add / edit dialog -->
+<div id="dialogBackdrop" class="backdrop" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <h2 id="dialogTitle">Add a deadline</h2>
+    <form id="deadlineForm">
+      <label>Title
+        <input id="fTitle" type="text" required placeholder="e.g. DBMS Lab 11 report">
+      </label>
+      <label>Subject / course
+        <input id="fSubject" type="text" placeholder="e.g. Database Systems">
+      </label>
+      <div class="form-row">
+        <label>Type
+          <select id="fCategory"></select>
+        </label>
+        <label>Priority
+          <select id="fPriority">
+            <option>High</option>
+            <option selected>Medium</option>
+            <option>Low</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Due date
+          <input id="fDate" type="date" required>
+        </label>
+        <label>Remind me
+          <select id="fReminder">
+            <option value="">No reminder</option>
+            <option value="0">On the day</option>
+            <option value="1" selected>1 day before</option>
+            <option value="3">3 days before</option>
+            <option value="7">1 week before</option>
+          </select>
+        </label>
+      </div>
+      <label>Note
+        <textarea id="fNote" rows="2" placeholder="Anything worth remembering"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-amber">Save deadline</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

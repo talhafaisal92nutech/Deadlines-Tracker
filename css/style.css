@@ -1,0 +1,245 @@
+/* Deadlines Tracker — printed planner look.
+   Warm paper, deep ink green, amber, brick red only for urgency.
+   No gradients, no glow: it should read like a register, not a template. */
+
+:root {
+  --paper: #f3ead8;
+  --paper-card: #fdf8ec;
+  --ink: #22301f;
+  --ink-soft: #5a6650;
+  --green: #1e4634;
+  --green-deep: #143325;
+  --amber: #d98a1f;
+  --amber-dark: #b56f12;
+  --red: #b23a2e;
+  --line: #ddd0b4;
+  --chip-bg: #ece0c4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(30, 70, 52, 0.05) 31px 32px),
+    var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.45;
+}
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 48px; }
+
+/* Header */
+.topbar {
+  background: var(--green);
+  color: #f7efdb;
+  border-bottom: 4px solid var(--amber);
+  margin-bottom: 20px;
+}
+.topbar-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; padding-top: 22px; padding-bottom: 22px; flex-wrap: wrap;
+}
+.topbar h1 {
+  margin: 0; font-size: 2rem; letter-spacing: 0.01em;
+  text-decoration: underline; text-decoration-color: var(--amber);
+  text-decoration-thickness: 3px; text-underline-offset: 6px;
+}
+.tagline { margin: 6px 0 0; color: #d9e4d2; font-style: italic; }
+
+/* Buttons */
+.btn {
+  font: inherit; cursor: pointer; border-radius: 6px;
+  padding: 9px 16px; border: 2px solid var(--green-deep);
+  background: var(--paper-card); color: var(--ink);
+}
+.btn-amber { background: var(--amber); border-color: var(--amber-dark); color: #2a1c05; font-weight: bold; }
+.btn-amber:hover { background: #e79a30; }
+.btn-green { background: var(--green); color: #f7efdb; }
+.btn-green:hover { background: var(--green-deep); }
+.btn-ghost { background: transparent; border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--green); }
+.file-label { display: inline-block; }
+
+/* Cards */
+.card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: 2px 3px 0 rgba(30, 70, 52, 0.08);
+}
+.section-heading { margin: 4px 0 10px; font-size: 1.25rem; color: var(--green-deep); }
+.hint { color: var(--ink-soft); margin: 0 0 12px; }
+
+/* Alerts */
+.alerts { margin-bottom: 16px; }
+.alert {
+  border-left: 6px solid var(--amber);
+  background: #fbf0d3;
+  padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;
+}
+.alert-red { border-left-color: var(--red); background: #f9e3dd; }
+.alert strong { color: var(--green-deep); }
+
+/* Stats */
+.stats { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.stat { text-align: center; min-width: 70px; }
+.stat-num { display: block; font-size: 1.7rem; font-weight: bold; color: var(--green-deep); }
+.stat-label { font-size: 0.85rem; color: var(--ink-soft); }
+.progress-wrap { flex: 1 1 200px; display: flex; align-items: center; gap: 10px; }
+.progress {
+  flex: 1; height: 14px; border: 1.5px solid var(--green);
+  border-radius: 8px; overflow: hidden; background: #fffdf4;
+}
+.progress-bar { height: 100%; width: 0; background: var(--green); transition: width 0.3s; }
+.progress-text { font-weight: bold; color: var(--green-deep); white-space: nowrap; }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controls input[type="search"] { flex: 1 1 200px; }
+input, select, textarea {
+  font: inherit; padding: 9px 10px; border: 1.5px solid var(--line);
+  border-radius: 6px; background: #fffdf4; color: var(--ink); width: 100%;
+}
+.controls select { width: auto; }
+.view-switch { display: flex; border: 1.5px solid var(--green); border-radius: 6px; overflow: hidden; }
+.view-btn {
+  font: inherit; cursor: pointer; border: 0; padding: 8px 14px;
+  background: transparent; color: var(--green-deep);
+}
+.view-btn.active { background: var(--green); color: #f7efdb; font-weight: bold; }
+
+/* Deadline rows */
+.deadline-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.deadline {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--paper-card); border: 1.5px solid var(--line);
+  border-radius: 8px; padding: 12px 14px; margin-bottom: 10px;
+  box-shadow: 2px 3px 0 rgba(30, 70, 52, 0.06);
+}
+.deadline.urgent { border-left: 6px solid var(--red); }
+.deadline.soon { border-left: 6px solid var(--amber); }
+.deadline input[type="checkbox"] { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--green); }
+.deadline-main { flex: 1; min-width: 0; }
+.deadline-title { font-size: 1.1rem; font-weight: bold; }
+.deadline-meta { color: var(--ink-soft); font-size: 0.92rem; }
+.deadline-note { margin-top: 4px; font-style: italic; color: var(--ink-soft); }
+.days-left { font-weight: bold; white-space: nowrap; text-align: right; }
+.days-left .big { display: block; font-size: 1.35rem; color: var(--green-deep); }
+.days-left.red .big { color: var(--red); }
+.days-left.amber .big { color: var(--amber-dark); }
+.chip {
+  display: inline-block; padding: 1px 9px; border-radius: 20px;
+  background: var(--chip-bg); border: 1px solid var(--line);
+  font-size: 0.8rem; margin-right: 6px; vertical-align: middle;
+}
+.chip-high { background: #f3d2cb; border-color: #d99a8d; }
+.chip-medium { background: #f6e3bb; border-color: #dfc07a; }
+.chip-low { background: #dbe7d2; border-color: #aec49c; }
+.row-actions { display: flex; gap: 6px; }
+.icon-btn {
+  font: inherit; cursor: pointer; background: transparent;
+  border: 1.5px solid var(--line); border-radius: 6px; padding: 4px 9px;
+}
+.icon-btn:hover { border-color: var(--green); }
+
+.done-list .deadline { opacity: 0.75; }
+.done-list .deadline-title { text-decoration: line-through; }
+.stamp {
+  display: inline-block; transform: rotate(-4deg);
+  border: 2px solid var(--green); color: var(--green);
+  padding: 0 8px; border-radius: 4px; font-weight: bold;
+  text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem;
+}
+.empty { color: var(--ink-soft); font-style: italic; }
+
+/* Next up banner */
+.next-up {
+  background: var(--green); color: #f7efdb; border-radius: 8px;
+  padding: 14px 18px; margin-bottom: 16px;
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center;
+}
+.next-up .label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; color: #cfe0c6; }
+.next-up .title { font-size: 1.3rem; font-weight: bold; }
+.next-up .count { font-size: 1.6rem; font-weight: bold; color: #f4c46b; }
+
+/* Calendar */
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.cal-head h2 { margin: 0; color: var(--green-deep); }
+.calendar {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px;
+}
+.cal-dow { text-align: center; font-weight: bold; color: var(--ink-soft); font-size: 0.85rem; }
+.cal-day {
+  min-height: 76px; background: var(--paper-card);
+  border: 1.5px solid var(--line); border-radius: 6px; padding: 5px 7px;
+  font-size: 0.82rem; overflow: hidden;
+}
+.cal-day.other-month { opacity: 0.4; }
+.cal-day.today { border-color: var(--amber); border-width: 2.5px; }
+.cal-day .num { font-weight: bold; }
+.cal-item {
+  display: block; margin-top: 3px; padding: 1px 5px; border-radius: 4px;
+  background: var(--chip-bg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cal-item.urgent { background: #f3d2cb; }
+.cal-item.done { text-decoration: line-through; opacity: 0.65; }
+
+/* Sheet */
+.sheet-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.sheet { width: 100%; border-collapse: collapse; background: var(--paper-card); }
+.sheet th, .sheet td { border: 1.5px solid var(--line); padding: 8px 10px; text-align: left; }
+.sheet th { background: var(--green); color: #f7efdb; }
+.sheet tr:nth-child(even) td { background: #f8f0da; }
+
+/* App tiles + import */
+.app-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.app-tile {
+  border: 1.5px solid var(--line); border-radius: 8px; padding: 12px;
+  background: #fffdf4; display: flex; flex-direction: column; gap: 8px;
+}
+.app-tile .app-name { font-weight: bold; font-size: 1.05rem; }
+.app-tile a { color: var(--green); font-weight: bold; }
+.app-tile .btn { margin-top: auto; }
+.import-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.import-box { border: 1.5px dashed var(--green); border-radius: 8px; padding: 12px; background: #fffdf4; }
+.import-box h3 { margin: 0 0 6px; color: var(--green-deep); }
+.import-box p { color: var(--ink-soft); margin: 0 0 10px; font-size: 0.93rem; }
+.import-box textarea { margin-bottom: 10px; }
+.import-msg { font-weight: bold; color: var(--green-deep); min-height: 1.2em; }
+
+.footer { text-align: center; color: var(--ink-soft); font-style: italic; margin-top: 24px; }
+
+/* Dialog */
+.backdrop {
+  position: fixed; inset: 0; background: rgba(20, 51, 37, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10;
+}
+.backdrop[hidden] { display: none; }
+.dialog {
+  background: var(--paper-card); border: 2px solid var(--green);
+  border-radius: 10px; padding: 20px; width: 100%; max-width: 480px;
+  max-height: 90vh; overflow-y: auto;
+}
+.dialog h2 { margin-top: 0; color: var(--green-deep); }
+.dialog label { display: block; margin-bottom: 12px; font-weight: bold; }
+.dialog label input, .dialog label select, .dialog label textarea { margin-top: 4px; font-weight: normal; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+@media (max-width: 640px) {
+  .topbar h1 { font-size: 1.55rem; }
+  .cal-day { min-height: 56px; font-size: 0.72rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .days-left .big { font-size: 1.1rem; }
+}
+
+@media print {
+  .topbar, .controls, .alerts, .stats, #listView, #calendarView,
+  .card, .footer, .sheet-head .btn { display: none !important; }
+  #sheetView { display: block !important; }
+  body { background: #fff; }
+}
