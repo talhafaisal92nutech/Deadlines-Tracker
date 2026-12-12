@@ -9,14 +9,50 @@ const CATEGORIES = [
 ];
 
 const APPS = [
-  { name: "Google Classroom", url: "https://classroom.google.com", category: "Assignment" },
-  { name: "Google Calendar", url: "https://calendar.google.com", category: "Personal" },
-  { name: "Google Sheets", url: "https://sheets.google.com", category: "Work" },
-  { name: "Google Drive", url: "https://drive.google.com", category: "Project" },
-  { name: "Gmail", url: "https://mail.google.com", category: "Work" },
-  { name: "Notion", url: "https://www.notion.so", category: "Personal" },
-  { name: "Trello", url: "https://trello.com", category: "Work" }
+  { name: "Google Classroom", url: "https://classroom.google.com", category: "Assignment", icon: "cap", color: "#dcead2" },
+  { name: "Google Calendar", url: "https://calendar.google.com", category: "Personal", icon: "calendar", color: "#f6e3bb" },
+  { name: "Google Sheets", url: "https://sheets.google.com", category: "Work", icon: "grid", color: "#d2e6cf" },
+  { name: "Google Drive", url: "https://drive.google.com", category: "Project", icon: "drive", color: "#f3dcc0" },
+  { name: "Gmail", url: "https://mail.google.com", category: "Work", icon: "mail", color: "#f3d2cb" },
+  { name: "Notion", url: "https://www.notion.so", category: "Personal", icon: "notebook", color: "#e6e0cf" },
+  { name: "Trello", url: "https://trello.com", category: "Work", icon: "boards", color: "#cfdde8" }
 ];
+
+
+/* Simple line icons, drawn by hand in SVG. No emoji, no logo files. */
+function icon(paths, cls) {
+  return `<svg class="icon ${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+const ICONS = {
+  bell: icon('<path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
+  pencil: icon('<path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5L17 3z"/>', "icon-sm"),
+  trash: icon('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>', "icon-sm"),
+  doc: icon('<path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/>', "icon-sm"),
+  flask: icon('<path d="M10 2v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M8.5 2h7M7 15h10"/>', "icon-sm"),
+  folder: icon('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', "icon-sm"),
+  pencilExam: icon('<path d="M4 20h16M6 16l9-9 3 3-9 9H6z"/>', "icon-sm"),
+  coin: icon('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.1 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/>', "icon-sm"),
+  user: icon('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>', "icon-sm"),
+  briefcase: icon('<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v2M3 13h18"/>', "icon-sm"),
+  tag: icon('<path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/>', "icon-sm"),
+  cap: icon('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/>'),
+  calendar: icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  grid: icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10M15 10v10"/>'),
+  drive: icon('<path d="M8.5 4h7L21 15l-2.5 4.5h-13L3 15z"/><path d="M8.5 4 3 15h18M8.5 19.5 14 10"/>'),
+  mail: icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+  notebook: icon('<path d="M5 3h14v18H5z"/><path d="M9 17V7l6 10V7"/>'),
+  boards: icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v10M15 4v7"/>')
+};
+const CATEGORY_ICONS = {
+  "Assignment": ICONS.doc,
+  "Lab Report": ICONS.flask,
+  "Project": ICONS.folder,
+  "Exam / Quiz": ICONS.pencilExam,
+  "Fees / Dues": ICONS.coin,
+  "Personal": ICONS.user,
+  "Work": ICONS.briefcase,
+  "Other": ICONS.tag
+};
 
 const STORAGE_KEY = "deadlines-tracker-v1";
 
@@ -119,7 +155,7 @@ function rowHtml(d) {
       <span class="deadline-title">${esc(d.title)}</span>
       ${d.done ? '<span class="stamp">Done</span>' : ""}
       <div class="deadline-meta">
-        <span class="chip">${esc(d.category)}</span>
+        <span class="chip">${CATEGORY_ICONS[d.category] || ""}${esc(d.category)}</span>
         <span class="chip chip-${d.priority.toLowerCase()}">${esc(d.priority)}</span>
         ${d.subject ? esc(d.subject) + " · " : ""}${prettyDate(d.date)}
       </div>
@@ -130,8 +166,8 @@ function rowHtml(d) {
       ${d.done ? "finished" : n < 0 ? "days overdue" : n === 0 ? "due today" : n === 1 ? "day left" : "days left"}
     </div>
     <div class="row-actions">
-      <button type="button" class="icon-btn edit-btn" title="Edit">Edit</button>
-      <button type="button" class="icon-btn delete-btn" title="Delete">Delete</button>
+      <button type="button" class="icon-btn edit-btn" title="Edit">${ICONS.pencil}Edit</button>
+      <button type="button" class="icon-btn delete-btn" title="Delete">${ICONS.trash}Delete</button>
     </div>
   </li>`;
 }
@@ -148,10 +184,10 @@ function render() {
   const reminders = pending.filter((d) =>
     d.reminder !== "" && d.reminder != null && daysLeft(d.date) === Number(d.reminder) && daysLeft(d.date) > 1);
   let alerts = "";
-  if (overdue.length) alerts += `<div class="alert alert-red"><strong>Overdue:</strong> ${overdue.map((d) => esc(d.title)).join(", ")}</div>`;
-  if (today.length) alerts += `<div class="alert alert-red"><strong>Due today:</strong> ${today.map((d) => esc(d.title)).join(", ")}</div>`;
-  if (tomorrow.length) alerts += `<div class="alert"><strong>Due tomorrow:</strong> ${tomorrow.map((d) => esc(d.title)).join(", ")}</div>`;
-  if (reminders.length) alerts += `<div class="alert"><strong>Reminder:</strong> ${reminders.map((d) => esc(d.title) + " (" + daysLabel(daysLeft(d.date)).toLowerCase() + ")").join(", ")}</div>`;
+  if (overdue.length) alerts += `<div class="alert alert-red">${ICONS.bell}<strong>Overdue:</strong> ${overdue.map((d) => esc(d.title)).join(", ")}</div>`;
+  if (today.length) alerts += `<div class="alert alert-red">${ICONS.bell}<strong>Due today:</strong> ${today.map((d) => esc(d.title)).join(", ")}</div>`;
+  if (tomorrow.length) alerts += `<div class="alert">${ICONS.bell}<strong>Due tomorrow:</strong> ${tomorrow.map((d) => esc(d.title)).join(", ")}</div>`;
+  if (reminders.length) alerts += `<div class="alert">${ICONS.bell}<strong>Reminder:</strong> ${reminders.map((d) => esc(d.title) + " (" + daysLabel(daysLeft(d.date)).toLowerCase() + ")").join(", ")}</div>`;
   $("alerts").innerHTML = alerts;
 
   /* stats */
@@ -311,6 +347,7 @@ $("printBtn").addEventListener("click", () => window.print());
 
 $("appTiles").innerHTML = APPS.map((app) => `
   <div class="app-tile">
+    <span class="app-icon" style="background:${app.color}">${ICONS[app.icon]}</span>
     <span class="app-name">${esc(app.name)}</span>
     <a href="${app.url}" target="_blank" rel="noopener">Open ${esc(app.name)} &rarr;</a>
     <button type="button" class="btn btn-ghost add-from" data-app="${esc(app.name)}" data-category="${esc(app.category)}">

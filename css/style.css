@@ -243,3 +243,25 @@ input, select, textarea {
   #sheetView { display: block !important; }
   body { background: #fff; }
 }
+
+/* Icons — simple line drawings, same stroke everywhere */
+.icon { width: 18px; height: 18px; vertical-align: -3px; flex: none; }
+.icon-sm { width: 14px; height: 14px; vertical-align: -2px; }
+.btn .icon, .view-btn .icon { margin-right: 6px; }
+.chip .icon { margin-right: 4px; }
+.section-heading .icon { width: 22px; height: 22px; margin-right: 8px; color: var(--green); }
+.alert .icon { margin-right: 6px; color: var(--amber-dark); }
+.alert-red .icon { color: var(--red); }
+.app-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line);
+}
+.app-icon .icon { width: 26px; height: 26px; }
+.icon-btn .icon { margin-right: 4px; }
+.search-wrap { position: relative; flex: 1 1 200px; }
+.search-wrap .icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--ink-soft); pointer-events: none;
+}
+.search-wrap input { padding-left: 36px; }
